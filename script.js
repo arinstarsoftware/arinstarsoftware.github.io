@@ -45,6 +45,27 @@
         "스마트 분석으로 용량 절감 여지가 큰 영상 추천 및 짧은 구간 미리보기 비교",
         "1회성 Pro 구매로 무제한 일괄 압축 · 자동 압축 · 원본 자동 대체(Android 승인 창) · 광고 제거"
       ]
+    },
+    "dos-player": {
+      id: "dos-player",
+      name: "아린 도스 플레이어 (Arin DOS Player)",
+      subtitle: "내가 가진 DOS 게임을 휴대폰에서 실행하는 터치 조작 DOS 플레이어",
+      category: "게임",
+      packageId: "com.arin.dosplayer",
+      os: "Android 8.0+ (API 26+)",
+      pricing: "유료 ₩3,900 · 광고·앱 내 결제 없음",
+      languages: "한국어",
+      iconSrc: "assets/arin-dos-player-icon.png",
+      iconAlt: "아린 도스 플레이어 앱 아이콘",
+      privacyUrl: "privacy/arin-dos-player.html",
+      description:
+        "사용자가 가지고 있는 DOS 게임 파일(ZIP 또는 폴더)을 가져와 기기 안에서 실행합니다. 게임은 들어 있지 않으며, 앱에는 인터넷 권한이 없어 게임과 세이브가 기기 밖으로 나가지 않습니다. DOSBox Pure(GPL)를 바탕으로 하며 전체 소스를 공개합니다.",
+      features: [
+        "ZIP·폴더 가져오기, 실행 파일 추천과 DOSBox 시작 메뉴 선택",
+        "터치 방향키·가상 키보드·터치 마우스·가상 게임패드, 게임별 버튼 배치",
+        "빠른 저장 슬롯·자동 저장·이어하기, 세이브 ZIP 백업과 복원",
+        "블루투스·USB 게임패드 버튼 지정, 게임 가속"
+      ]
     }
   };
 

@@ -173,6 +173,28 @@
                   </div>
                 </div>
               </a>
+
+              <a href="#products" class="suite-card-item">
+                <img
+                  src="assets/arin-dos-player-icon.png"
+                  alt="아린 도스 플레이어 아이콘"
+                  class="suite-app-icon"
+                  width="52"
+                  height="52"
+                >
+                <div class="suite-app-body">
+                  <div class="suite-app-header">
+                    <span class="suite-app-title">아린 도스 플레이어</span>
+                    <span class="suite-badge mono">Game</span>
+                  </div>
+                  <div class="suite-app-pkg mono">com.arin.dosplayer</div>
+                  <div class="suite-tags">
+                    <span class="suite-tag mono">DOSBox Pure</span>
+                    <span class="suite-tag">터치 조작</span>
+                    <span class="suite-tag">저장 슬롯</span>
+                  </div>
+                </div>
+              </a>
             </div>
 
             <div class="app-statusbar">
@@ -197,20 +219,20 @@
       <div class="container">
         <div class="metrics-strip reveal">
           <div class="metric-item">
-            <span class="metric-value">2종 출시 예정 앱</span>
-            <span class="metric-label">음성파일 변환기 · 동영상 압축기</span>
+            <span class="metric-value">3종 출시 예정 앱</span>
+            <span class="metric-label">음성파일 변환기 · 동영상 압축기 · 도스 플레이어</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">기기 내 로컬 처리</span>
-            <span class="metric-label">미디어 파일 외부 전송 없음</span>
+            <span class="metric-label">미디어·게임 파일 외부 전송 없음</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">7개 언어 지원</span>
+            <span class="metric-value">미디어 앱 7개 언어</span>
             <span class="metric-label">한 · 영 · 일 · 중 · 스 · 프 · 독</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">구독 없는 Pro</span>
-            <span class="metric-label">1회 결제로 광고 제거 · 고급 기능</span>
+            <span class="metric-value">구독 없음</span>
+            <span class="metric-label">1회 결제 Pro · 도스 플레이어는 유료 앱</span>
           </div>
         </div>
       </div>
@@ -223,7 +245,7 @@
           <div class="section-eyebrow mono">PRODUCTS</div>
           <h2 class="section-title">아린스타 소프트웨어의 주요 앱</h2>
           <p class="section-desc">
-            회의 녹음 정리부터 대용량 영상 압축까지, 모든 미디어 연산을 기기 안에서 처리하는 두 가지 Android 앱을 선보입니다.
+            회의 녹음 정리와 대용량 영상 압축, 고전 DOS 게임 실행까지 모든 처리를 기기 안에서 하는 Android 앱을 선보입니다.
           </p>
         </div>
 
@@ -231,6 +253,7 @@
           <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">전체</button>
           <button type="button" class="filter-btn" data-filter="audio" aria-pressed="false">음성 · 오디오</button>
           <button type="button" class="filter-btn" data-filter="video" aria-pressed="false">동영상 · 미디어</button>
+          <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">게임</button>
         </div>
 
         <div id="products-grid" class="products-grid">
@@ -315,6 +338,48 @@
             <div class="product-card-actions">
               <button type="button" class="btn btn-secondary btn-sm" data-modal-trigger="video-compressor">자세히 보기</button>
               <a href="privacy/arin-video-compressor.html" class="btn btn-primary btn-sm">개인정보처리방침</a>
+            </div>
+          </article>
+
+          <!-- Product 3: 아린 도스 플레이어 -->
+          <article class="product-card reveal" data-category="game">
+            <div>
+              <div class="product-card-top">
+                <div class="product-icon product-icon-img">
+                  <img
+                    src="assets/arin-dos-player-icon.png"
+                    alt="아린 도스 플레이어 앱 아이콘"
+                    width="56"
+                    height="56"
+                  >
+                </div>
+                <div class="product-pills">
+                  <span class="pill pill-version">Android 8.0+</span>
+                  <span class="pill pill-os">Google Play 출시 예정</span>
+                </div>
+              </div>
+
+              <div class="product-card-body">
+                <div class="product-category">게임</div>
+                <h3 class="product-name">
+                  아린 도스 플레이어 <span class="product-name-ko">Arin DOS Player</span>
+                </h3>
+                <p class="product-summary">
+                  내가 가진 DOS 게임 파일을 가져와 휴대폰에서 실행합니다. 게임은 들어 있지 않으며,
+                  인터넷 권한이 없어 게임과 세이브는 기기 밖으로 나가지 않습니다. DOSBox Pure(GPL) 기반으로 전체 소스를 공개합니다.
+                </p>
+                <ul class="product-highlights">
+                  <li>ZIP · 폴더 가져오기</li>
+                  <li>터치 방향키 · 키보드 · 마우스 · 게임패드</li>
+                  <li>저장 슬롯 · 자동 저장 · 세이브 백업</li>
+                  <li>유료 ₩3,900 · 광고 없음</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="product-card-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-modal-trigger="dos-player">자세히 보기</button>
+              <a href="privacy/arin-dos-player.html" class="btn btn-primary btn-sm">개인정보처리방침</a>
             </div>
           </article>
         </div>
@@ -415,6 +480,20 @@
             </p>
             <div class="policy-card-footer">
               <a href="privacy/arin-video-compressor.html" class="btn btn-primary btn-sm">전문 보기 (한국어 · EN)</a>
+            </div>
+          </article>
+
+          <article class="policy-card reveal">
+            <div class="policy-card-head">
+              <span class="pill pill-version mono">com.arin.dosplayer</span>
+              <span class="policy-date mono">시행일 2026-12-05</span>
+            </div>
+            <h3 class="policy-card-title">아린 도스 플레이어 개인정보처리방침</h3>
+            <p class="policy-card-desc">
+              인터넷 권한 없이 기기 안에서만 다루는 게임 파일·세이브·설정, 사용자가 직접 내보내는 세이브 백업과 진단 로그, 유일한 권한(오디오 설정)의 용도에 관한 정책입니다.
+            </p>
+            <div class="policy-card-footer">
+              <a href="privacy/arin-dos-player.html" class="btn btn-primary btn-sm">전문 보기 (한국어 · EN)</a>
             </div>
           </article>
         </div>
@@ -550,6 +629,8 @@
                   <a href="privacy/arin-audio-converter.html" class="text-link">음성파일 변환기 개인정보처리방침</a>
                   <span aria-hidden="true">·</span>
                   <a href="privacy/arin-video-compressor.html" class="text-link">동영상 압축기 개인정보처리방침</a>
+                  <span aria-hidden="true">·</span>
+                  <a href="privacy/arin-dos-player.html" class="text-link">도스 플레이어 개인정보처리방침</a>
                 </div>
               </div>
             </div>
@@ -645,6 +726,7 @@
         <div class="footer-legal">
           <a href="privacy/arin-audio-converter.html" class="legal-link">음성파일 변환기 개인정보처리방침</a>
           <a href="privacy/arin-video-compressor.html" class="legal-link">동영상 압축기 개인정보처리방침</a>
+          <a href="privacy/arin-dos-player.html" class="legal-link">도스 플레이어 개인정보처리방침</a>
           <a href="mailto:arinstarsoftware@gmail.com" class="legal-link mono">arinstarsoftware@gmail.com</a>
         </div>
       </div>
