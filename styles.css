@@ -487,17 +487,17 @@ code {
 .suite-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px 18px;
+  gap: 10px;
+  padding: 14px 16px;
 }
 
 .suite-card-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
+  gap: 12px;
+  padding: 11px 13px;
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
+  border-radius: 13px;
   background: rgba(15, 23, 42, 0.65);
   transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
 }
@@ -509,9 +509,9 @@ code {
 }
 
 .suite-app-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
   object-fit: cover;
   border: 1px solid rgba(148, 163, 184, 0.22);
   flex-shrink: 0;
@@ -549,6 +549,11 @@ code {
 .suite-badge-indigo {
   background: rgba(129, 140, 248, 0.16);
   color: var(--accent-indigo);
+}
+
+.suite-badge-emerald {
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--accent-emerald);
 }
 
 .suite-app-pkg {
