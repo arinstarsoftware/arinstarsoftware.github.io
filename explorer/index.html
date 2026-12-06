@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아린 파일 탐색기 (Arin File Explorer) — 아린스타 소프트웨어</title>
+  <meta name="description" content="2~4분할 멀티 패널, 한글(HWP)·오피스·PDF·이미지 즉시 미리보기, 전문 검색을 지원하는 Windows 파일 탐색기. 100% 기기 내 처리, 구독 없는 1회 결제." />
+  <meta property="og:title" content="아린 파일 탐색기 — 아린스타 소프트웨어" />
+  <meta property="og:description" content="한글(HWP)·오피스·PDF를 프로그램 없이 즉시 미리보는 초고속 Windows 멀티 패널 탐색기" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060913;
+      --bg-soft: #0c1222;
+      --surface: rgba(17, 25, 45, 0.72);
+      --surface-strong: rgba(20, 30, 54, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --radius: 18px;
+      --maxw: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Starfield canvas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .page-wrap { position: relative; z-index: 1; }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 9, 19, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #04101f;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      font-weight: 600;
+    }
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    nav.desktop-nav a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--border-strong); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      color: #04101f;
+      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.28);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+    .btn-lg { padding: 14px 24px; font-size: 15px; border-radius: 14px; }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 22px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(6, 9, 19, 0.96);
+    }
+    .mobile-menu.open { display: flex; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(800px 420px at 18% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(700px 380px at 85% 15%, rgba(129, 140, 248, 0.13), transparent 70%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+    .gradient-text {
+      background: linear-gradient(120deg, #e0f2fe 0%, var(--cyan) 48%, var(--indigo) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 16.5px;
+      max-width: 540px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .meta-strip span::before { content: "• "; color: var(--cyan); }
+
+    /* Mockup Window */
+    .mockup {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.08);
+    }
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: rgba(148, 163, 184, 0.35); }
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      min-height: 310px;
+    }
+    .mock-pane {
+      padding: 12px;
+      border-right: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .mock-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .mock-tab {
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .mock-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .mock-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 7px;
+      color: #cbd5e1;
+      margin-bottom: 3px;
+    }
+    .mock-row.selected {
+      background: rgba(56, 189, 248, 0.16);
+      color: #fff;
+      font-weight: 600;
+    }
+    .mock-preview {
+      padding: 14px;
+      background: rgba(6, 10, 22, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .preview-sheet {
+      flex: 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .preview-sheet h4 { margin: 0 0 8px; font-size: 13px; color: #f8fafc; }
+    .preview-line {
+      height: 7px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.22);
+      margin-bottom: 7px;
+    }
+    .mockup-note {
+      padding: 9px 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .section-head { margin-bottom: 36px; max-width: 680px; }
+    .section-tag {
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      letter-spacing: -0.025em;
+    }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.34); }
+    .card-num {
+      font-size: 12px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .price-card.featured {
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.1), rgba(17, 25, 45, 0.85));
+      box-shadow: 0 16px 46px rgba(56, 189, 248, 0.14);
+    }
+    .price-badge {
+      align-self: flex-start;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+    .price-amount {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .price-sub { font-size: 13px; color: var(--muted); margin-top: -10px; }
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      color: #cbd5e1;
+      flex: 1;
+    }
+    .price-list li::before { content: "✓ "; color: var(--emerald); font-weight: 700; }
+
+    /* Trust / Spec Strip */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .spec-box strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .spec-box span { font-size: 13px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq-item summary::after { content: "+"; color: var(--cyan); font-size: 18px; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Language visibility */
+    body[data-lang="ko"] [data-i18n-en] { display: none; }
+    body[data-lang="en"] [data-i18n-ko] { display: none; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-3, .pricing-grid { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav.desktop-nav { display: none; }
+      .mobile-toggle { display: inline-flex; }
+    }
+    @media (max-width: 560px) {
+      .mockup-body { grid-template-columns: 1fr; }
+      .mock-pane { border-right: none; border-bottom: 1px solid var(--border); }
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-lang="ko">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="page-wrap">
+    <header>
+      <div class="container nav-inner">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">A</span>
+          <span>
+            <span data-i18n-ko>아린 파일 탐색기</span>
+            <span data-i18n-en>Arin File Explorer</span>
+            <small class="mono">ARINSTAR SOFTWARE</small>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="#features"><span data-i18n-ko>주요 기능</span><span data-i18n-en>Features</span></a>
+          <a href="#pricing"><span data-i18n-ko>가격 · 라이선스</span><span data-i18n-en>Pricing</span></a>
+          <a href="#faq">FAQ</a>
+          <a href="../index.html"><span data-i18n-ko>아린스타 홈</span><span data-i18n-en>Arinstar Home</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="langToggle" class="lang-btn mono" type="button">EN</button>
+          <a class="btn btn-primary js-download" href="#pricing">
+            <span data-i18n-ko>무료 체험</span><span data-i18n-en>Free Trial</span>
+          </a>
+          <button id="mobileBtn" class="mobile-toggle" type="button" aria-label="메뉴">☰</button>
+        </div>
+      </div>
+      <div id="mobileMenu" class="mobile-menu">
+        <a href="#features"><span data-i18n-ko>주요 기능</span><span data-i18n-en>Features</span></a>
+        <a href="#pricing"><span data-i18n-ko>가격 · 라이선스</span><span data-i18n-en>Pricing</span></a>
+        <a href="#faq">FAQ</a>
+        <a href="../privacy/arin-file-explorer.html"><span data-i18n-ko>개인정보처리방침</span><span data-i18n-en>Privacy</span></a>
+        <a href="../legal/terms.html"><span data-i18n-ko>이용약관</span><span data-i18n-en>Terms</span></a>
+        <a href="../legal/refund.html"><span data-i18n-ko>환불 정책</span><span data-i18n-en>Refund Policy</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow mono">WINDOWS 10 / 11 · ON-DEVICE DESKTOP APP</div>
+            <h1>
+              <span data-i18n-ko>열지 않고 바로 보는<br /><span class="gradient-text">초고속 멀티 패널 탐색기</span></span>
+              <span data-i18n-en>Preview Everything Instantly.<br /><span class="gradient-text">Fast Multi-Pane Explorer.</span></span>
+            </h1>
+            <p class="lead">
+              <span data-i18n-ko>한글(HWP·HWPX), Word, Excel, PowerPoint, PDF, 이미지, 압축 파일까지 별도 프로그램을 켜지 않고 즉시 미리봅니다. 2~4분할 패널과 전문 검색을 구독 없이 1회 결제로 평생 사용하세요.</span>
+              <span data-i18n-en>Preview HWP/HWPX, Office documents, PDFs, images, and archives without launching external apps. Work faster with 2–4 split panes, full-text search, and a one-time license — 100% local, zero cloud upload.</span>
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg js-download" href="#pricing">
+                <span data-i18n-ko>14일 무료 체험 다운로드 (.exe)</span>
+                <span data-i18n-en>Download 14-Day Free Trial (.exe)</span>
+              </a>
+              <a class="btn btn-secondary btn-lg" href="#pricing">
+                <span data-i18n-ko>Pro 라이선스 보기</span>
+                <span data-i18n-en>View Pro Pricing</span>
+              </a>
+            </div>
+            <div class="meta-strip mono">
+              <span id="versionLabel">v0.11</span>
+              <span>Windows 10 / 11 (64-bit)</span>
+              <span data-i18n-ko>외부 서버 전송 없음</span>
+              <span data-i18n-en>100% Offline & Local</span>
+              <span data-i18n-ko>7개 언어 지원</span>
+              <span data-i18n-en>7 Languages</span>
+            </div>
+          </div>
+
+          <!-- TODO: 실제 시연 스크린샷/GIF 준비 후 이 .mockup 블록을 <img>/<video>로 교체하세요 -->
+          <div class="mockup" aria-label="Arin File Explorer UI Preview">
+            <div class="mockup-bar mono">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span>Arin File Explorer — Dual Pane + Live Preview</span>
+              <span>v0.11</span>
+            </div>
+            <div class="mockup-body">
+              <div class="mock-pane">
+                <div class="mock-tabs">
+                  <span class="mock-tab active">2026_프로젝트</span>
+                  <span class="mock-tab">계약서</span>
+                  <span class="mock-tab">+</span>
+                </div>
+                <div class="mock-row selected"><span>📄 2026_사업계획서.hwpx</span><span class="mono">2.4 MB</span></div>
+                <div class="mock-row"><span>📊 Q4_예산안.xlsx</span><span class="mono">840 KB</span></div>
+                <div class="mock-row"><span>📑 제품소개서.pptx</span><span class="mono">6.1 MB</span></div>
+                <div class="mock-row"><span>📕 계약서_최종.pdf</span><span class="mono">1.9 MB</span></div>
+                <div class="mock-row"><span>🗜️ 설계자료_백업.zip</span><span class="mono">18.2 MB</span></div>
+                <div class="mock-row"><span>🖼️ 메인시안_v3.png</span><span class="mono">3.1 MB</span></div>
+              </div>
+              <div class="mock-preview">
+                <span class="preview-badge mono">INSTANT HWPX PREVIEW · 0.1s</span>
+                <div class="preview-sheet">
+                  <h4>2026 사업계획서 (1 / 12p)</h4>
+                  <div class="preview-line" style="width: 92%"></div>
+                  <div class="preview-line" style="width: 78%"></div>
+                  <div class="preview-line" style="width: 86%"></div>
+                  <div class="preview-line" style="width: 64%"></div>
+                  <div class="preview-line" style="width: 88%"></div>
+                  <div class="preview-line" style="width: 55%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mockup-note">
+              <span data-i18n-ko>※ 실제 앱 스크린샷 또는 15초 데모 GIF로 교체할 수 있는 프리뷰 영역입니다.</span>
+              <span data-i18n-en>※ Replace this preview frame with an actual app screenshot or 15-second demo GIF.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag mono">WHY ARIN FILE EXPLORER</div>
+            <h2>
+              <span data-i18n-ko>업무 파일 정리에 필요한 기능만 빠르게 담았습니다</span>
+              <span data-i18n-en>Built for Fast Daily File Management</span>
+            </h2>
+            <p>
+              <span data-i18n-ko>무거운 외부 뷰어를 켤 필요 없이, 탐색기 창 하나에서 비교·검색·미리보기·압축까지 끝냅니다.</span>
+              <span data-i18n-en>Compare folders, preview documents, search contents, and manage archives inside one responsive window.</span>
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-num mono">01 / MULTI-PANE &amp; TABS</div>
+              <h3><span data-i18n-ko>1~4분할 패널 &amp; 탭 끌어 옮기기</span><span data-i18n-en>1–4 Split Panes &amp; Draggable Tabs</span></h3>
+              <p>
+                <span data-i18n-ko>좌우·상하·4분할 배치를 단축키로 전환하고, 브라우저처럼 탭을 패널 간에 끌어 옮겨 파일을 정리할 수 있습니다.</span>
+                <span data-i18n-en>Switch between 1–4 pane layouts effortlessly and drag tabs across panes with full navigation history preserved.</span>
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-num mono">02 / INSTANT PREVIEW</div>
+              <h3><span data-i18n-ko>한글(HWP)·오피스·PDF 즉시 미리보기</span><span data-i18n-en>Instant HWP, Office &amp; PDF Preview</span></h3>
+              <p>
+                <span data-i18n-ko>HWP/HWPX, DOCX, XLSX, PPTX, PDF, 코드, 이미지를 앱을 띄우지 않고 즉시 확인하며, 클라우드 전용 파일은 실수로 다운로드하지 않도록 보호합니다.</span>
+                <span data-i18n-en>Preview HWP/HWPX, Office, PDF, code, and images immediately — with OneDrive cloud-only gate protection.</span>
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-num mono">03 / FULL-TEXT SEARCH</div>
+              <h3><span data-i18n-ko>백그라운드 전문 검색 &amp; 스마트 폴더</span><span data-i18n-en>Indexed Search &amp; Smart Folders</span></h3>
+              <p>
+                <span data-i18n-ko>파일 이름뿐 아니라 문서 안의 본문 내용까지 로컬 DB로 색인해 수만 개 파일에서 원하는 문서를 즉시 찾습니다.</span>
+                <span data-i18n-en>Local background indexing searches both file names and document contents across tens of thousands of files.</span>
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-num mono">04 / ARCHIVES &amp; BATCH</div>
+              <h3><span data-i18n-ko>압축 탐색 · 일괄 이름 변경 · 실행 취소</span><span data-i18n-en>Archive Browsing, Batch Ops &amp; Undo</span></h3>
+              <p>
+                <span data-i18n-ko>ZIP 압축 파일을 폴더처럼 들어가 미리보고 꺼낼 수 있으며, 날짜 접두사 붙이기·복사 대기열·Ctrl+Z 실행 취소를 지원합니다.</span>
+                <span data-i18n-en>Browse inside ZIP archives like folders, add date prefixes, queue transfers, and safely undo operations.</span>
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-num mono">05 / CUSTOMIZATION</div>
+              <h3><span data-i18n-ko>사용자 정의 단축키 &amp; 작업공간</span><span data-i18n-en>Custom Shortcuts &amp; Workspaces</span></h3>
+              <p>
+                <span data-i18n-ko>전역 단축키를 충돌 검사로 안전하게 바꾸고 즉시 반영하며, 프로젝트별 패널·탭 구성을 작업공간으로 저장해 한 번에 불러옵니다.</span>
+                <span data-i18n-en>Customize global shortcuts with live conflict checks and save/restore entire multi-pane workspaces in one click.</span>
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-num mono">06 / ON-DEVICE PRIVACY</div>
+              <h3><span data-i18n-ko>100% 기기 내 처리 · 7개 언어</span><span data-i18n-en>100% On-Device · 7 Languages</span></h3>
+              <p>
+                <span data-i18n-ko>파일 목록·문서 내용·미리보기 캐시 모두 PC 안에서만 처리됩니다. 한국어·영어·일본어·중국어·프랑스어·스페인어·독일어를 지원합니다.</span>
+                <span data-i18n-en>Your files never leave your computer. Native UI support for Korean, English, Japanese, Chinese, French, Spanish, and German.</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag mono">PRICING · NO SUBSCRIPTION</div>
+            <h2>
+              <span data-i18n-ko>구독 부담 없는 합리적인 1회 결제</span>
+              <span data-i18n-en>Simple One-Time Pricing. No Subscription.</span>
+            </h2>
+            <p>
+              <span data-i18n-ko>먼저 14일간 모든 기능을 무료로 써 보고 결정하세요. 구매 후 14일 이내 무조건 환불을 보장합니다.</span>
+              <span data-i18n-en>Try every feature free for 14 days. Backed by our 14-day hassle-free refund guarantee.</span>
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="price-card">
+              <span class="price-badge mono">FREE TRIAL</span>
+              <div class="price-amount"><span data-i18n-ko>₩0</span><span data-i18n-en>$0</span></div>
+              <div class="price-sub"><span data-i18n-ko>14일 전체 기능 체험</span><span data-i18n-en>14-day full-featured trial</span></div>
+              <ul class="price-list">
+                <li><span data-i18n-ko>회원가입·카드 등록 불필요</span><span data-i18n-en>No account or credit card required</span></li>
+                <li><span data-i18n-ko>모든 미리보기·분할 패널 체험</span><span data-i18n-en>Full access to previews &amp; split panes</span></li>
+                <li><span data-i18n-ko>체험 후 키 입력으로 즉시 전환</span><span data-i18n-en>Unlock anytime with a license key</span></li>
+              </ul>
+              <a class="btn btn-secondary js-download" href="#download-notice">
+                <span data-i18n-ko>설치 파일 다운로드</span><span data-i18n-en>Download Installer</span>
+              </a>
+            </div>
+
+            <div class="price-card featured">
+              <span class="price-badge mono">PERSONAL PRO · POPULAR</span>
+              <div class="price-amount"><span data-i18n-ko>₩29,000</span><span data-i18n-en>$22</span></div>
+              <div class="price-sub"><span data-i18n-ko>1회 결제 · 영구 사용</span><span data-i18n-en>One-time payment · Perpetual license</span></div>
+              <ul class="price-list">
+                <li><span data-i18n-ko>개인 소유 Windows PC 최대 2대</span><span data-i18n-en>Up to 2 personal Windows PCs</span></li>
+                <li><span data-i18n-ko>구매일로부터 1년 무료 업데이트</span><span data-i18n-en>1 year of free feature &amp; bugfix updates</span></li>
+                <li><span data-i18n-ko>업데이트 기간 종료 후에도 영구 사용</span><span data-i18n-en>Keep using your version forever</span></li>
+                <li><span data-i18n-ko>14일 무조건 환불 보장</span><span data-i18n-en>14-day money-back guarantee</span></li>
+              </ul>
+              <a class="btn btn-primary js-buy-personal" href="#contact">
+                <span data-i18n-ko>Personal Pro 구매하기</span><span data-i18n-en>Buy Personal Pro</span>
+              </a>
+            </div>
+
+            <div class="price-card">
+              <span class="price-badge mono">BUSINESS / TEAM</span>
+              <div class="price-amount"><span data-i18n-ko>₩59,000</span><span data-i18n-en>$49</span></div>
+              <div class="price-sub"><span data-i18n-ko>좌석당 1회 결제 · 상업적 이용</span><span data-i18n-en>Per seat · Commercial use</span></div>
+              <ul class="price-list">
+                <li><span data-i18n-ko>기업·공공기관·상업적 업무 사용</span><span data-i18n-en>Commercial &amp; organizational use</span></li>
+                <li><span data-i18n-ko>오프라인·망분리 PC 라이선스 지원</span><span data-i18n-en>Offline / air-gapped license support</span></li>
+                <li><span data-i18n-ko>세금계산서·견적서·볼륨 할인 지원</span><span data-i18n-en>Invoices &amp; volume discounts available</span></li>
+                <li><span data-i18n-ko>우선 이메일 기술 지원</span><span data-i18n-en>Priority email support</span></li>
+              </ul>
+              <a class="btn btn-secondary js-buy-business" href="#contact">
+                <span data-i18n-ko>Business 구매 / 문의</span><span data-i18n-en>Buy / Contact Sales</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="spec-grid">
+            <div class="spec-box">
+              <strong>Windows 10 / 11 (64-bit)</strong>
+              <span><span data-i18n-ko>설치형 .exe (Inno Setup)</span><span data-i18n-en>Native Windows installer (.exe)</span></span>
+            </div>
+            <div class="spec-box">
+              <strong><span data-i18n-ko>100% 로컬 처리</span><span data-i18n-en>100% On-Device</span></strong>
+              <span><span data-i18n-ko>문서·파일 외부 전송 없음</span><span data-i18n-en>Zero file telemetry or cloud upload</span></span>
+            </div>
+            <div class="spec-box">
+              <strong><span data-i18n-ko>14일 환불 보장</span><span data-i18n-en>14-Day Refund</span></strong>
+              <span><span data-i18n-ko>불만족 시 조건 없이 전액 환불</span><span data-i18n-en>No-questions-asked refund policy</span></span>
+            </div>
+            <div class="spec-box">
+              <strong><span data-i18n-ko>오픈소스 준수</span><span data-i18n-en>Open-Source Compliant</span></strong>
+              <span><span data-i18n-ko>PySide6 (LGPL v3) 동적 링크 배포</span><span data-i18n-en>PySide6 (LGPL v3) dynamically linked</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag mono">FAQ</div>
+            <h2><span data-i18n-ko>자주 묻는 질문</span><span data-i18n-en>Frequently Asked Questions</span></h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span data-i18n-ko>매달 결제되는 구독 방식인가요?</span><span data-i18n-en>Is this a recurring subscription?</span></summary>
+              <p>
+                <span data-i18n-ko>아니요. 1회 결제 영구 라이선스입니다. 구매일로부터 1년간 모든 업데이트를 무료로 받으실 수 있으며, 1년이 지나도 마지막으로 받은 버전을 기간 제한 없이 계속 사용하실 수 있습니다.</span>
+                <span data-i18n-en>No. It is a one-time perpetual license. You receive 1 year of free updates and can keep using your version indefinitely with no recurring charges.</span>
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n-ko>한컴오피스나 MS 오피스가 설치되어 있어야 미리보기가 되나요?</span><span data-i18n-en>Do I need Microsoft Office or Hancom Office installed for previews?</span></summary>
+              <p>
+                <span data-i18n-ko>아니요. HWP/HWPX, DOCX, XLSX, PPTX, PDF, 이미지, ZIP 모두 자체 내장 렌더러로 처리되므로 오피스 프로그램이 없는 PC에서도 즉시 미리볼 수 있습니다.</span>
+                <span data-i18n-en>No. Built-in renderers handle HWP/HWPX, DOCX, XLSX, PPTX, PDF, images, and ZIP archives locally without requiring external office suites.</span>
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n-ko>회사 사내망이나 오프라인 PC에서도 사용할 수 있나요?</span><span data-i18n-en>Does it work on offline or air-gapped PCs?</span></summary>
+              <p>
+                <span data-i18n-ko>네. 모든 파일 탐색·미리보기·검색은 100% 로컬에서 동작하며, Business 라이선스는 인터넷 연결 없이 인증되는 오프라인 라이선스 방식을 지원합니다.</span>
+                <span data-i18n-en>Yes. All browsing, previews, and indexing run 100% offline. Business licenses support offline/air-gapped activation.</span>
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n-ko>환불은 어떻게 신청하나요?</span><span data-i18n-en>How do I request a refund?</span></summary>
+              <p>
+                <span data-i18n-ko>구매일로부터 14일 이내에 주문번호와 함께 arinstarsoftware@gmail.com 으로 연락 주시면 확인 후 전액 환불해 드립니다. 자세한 내용은 <a href="../legal/refund.html" style="color: var(--cyan); text-decoration: underline;">환불 정책</a>을 참고해 주세요.</span>
+                <span data-i18n-en>Email arinstarsoftware@gmail.com with your order ID within 14 days of purchase for a full refund. See our <a href="../legal/refund.html" style="color: var(--cyan); text-decoration: underline;">Refund Policy</a> for details.</span>
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px;">
+            <div>
+              <div class="card-num mono">SUPPORT &amp; B2B INQUIRIES</div>
+              <h3 style="margin-bottom:6px;">
+                <span data-i18n-ko>도입 문의 · 기술 지원 · 세금계산서 요청</span>
+                <span data-i18n-en>Support, Volume Licensing &amp; Inquiries</span>
+              </h3>
+              <p>
+                <span data-i18n-ko>운영: 아린스타 소프트웨어 (Arinstar Software) · 문의: <span class="mono">arinstarsoftware@gmail.com</span></span>
+                <span data-i18n-en>Operated by Arinstar Software · Contact: <span class="mono">arinstarsoftware@gmail.com</span></span>
+              </p>
+            </div>
+            <a class="btn btn-primary" href="mailto:arinstarsoftware@gmail.com?subject=[Arin%20File%20Explorer]%20Inquiry">
+              <span data-i18n-ko>이메일로 문의하기</span>
+              <span data-i18n-en>Email Support</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 Arinstar Software. All rights reserved. · Windows Desktop</div>
+        <div class="footer-links">
+          <a href="../index.html"><span data-i18n-ko>아린스타 홈</span><span data-i18n-en>Home</span></a>
+          <a href="../privacy/arin-file-explorer.html"><span data-i18n-ko>개인정보처리방침</span><span data-i18n-en>Privacy Policy</span></a>
+          <a href="../legal/terms.html"><span data-i18n-ko>이용약관 (EULA)</span><span data-i18n-en>Terms of Service</span></a>
+          <a href="../legal/refund.html"><span data-i18n-ko>환불 정책</span><span data-i18n-en>Refund Policy</span></a>
+          <a href="mailto:arinstarsoftware@gmail.com" class="mono">arinstarsoftware@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 배포 전 여기 4개 값만 실제 URL로 교체하세요.
+    // =========================================================================
+    const CONFIG = {
+      version: "v0.11",
+      downloadUrl: "https://github.com/arinstarsoftware/arin-file-explorer/releases/latest",
+      buyPersonalUrl: "mailto:arinstarsoftware@gmail.com?subject=[Arin%20File%20Explorer]%20Personal%20Pro%20Purchase",
+      buyBusinessUrl: "mailto:arinstarsoftware@gmail.com?subject=[Arin%20File%20Explorer]%20Business%20License%20Inquiry",
+    };
+
+    document.getElementById("versionLabel").textContent = CONFIG.version;
+    document.querySelectorAll(".js-download").forEach((el) => {
+      el.href = CONFIG.downloadUrl;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+    document.querySelectorAll(".js-buy-personal").forEach((el) => {
+      el.href = CONFIG.buyPersonalUrl;
+    });
+    document.querySelectorAll(".js-buy-business").forEach((el) => {
+      el.href = CONFIG.buyBusinessUrl;
+    });
+
+    // Language toggle (KO / EN)
+    const langBtn = document.getElementById("langToggle");
+    function setLang(lang) {
+      document.body.dataset.lang = lang;
+      document.documentElement.lang = lang;
+      langBtn.textContent = lang === "ko" ? "EN" : "한국어";
+      try { localStorage.setItem("arin_explorer_lang", lang); } catch (_) {}
+    }
+    const initialLang = new URLSearchParams(location.search).get("lang")
+      || (function () { try { return localStorage.getItem("arin_explorer_lang"); } catch (_) { return null; } })()
+      || (navigator.language && navigator.language.toLowerCase().startsWith("ko") ? "ko" : "ko");
+    setLang(initialLang === "en" ? "en" : "ko");
+    langBtn.addEventListener("click", () => {
+      setLang(document.body.dataset.lang === "ko" ? "en" : "ko");
+    });
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById("mobileBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+    mobileMenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => mobileMenu.classList.remove("open"));
+    });
+
+    // Subtle starfield background matching arinstarsoftware.github.io
+    (function initStars() {
+      const canvas = document.getElementById("starfield");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      let stars = [];
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({ length: 72 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.3,
+          a: Math.random() * 0.65 + 0.2,
+          v: (Math.random() - 0.5) * 0.012,
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          s.a += s.v;
+          if (s.a < 0.15 || s.a > 0.85) s.v *= -1;
+          ctx.fillStyle = `rgba(186, 230, 253, ${s.a.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
