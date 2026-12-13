@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="아린 음성파일 변환기(Arin Audio Converter) — 녹음을 기기 안에서 MP3·M4A·WAV로 변환하고 길이·용량·무음 기준으로 분할하며 RNNoise 노이즈 제거와 폴더 자동 변환을 지원하는 Android 앱">
+  <meta name="theme-color" content="#060913">
+  <title>아린 음성파일 변환기 (Arin Audio Converter) | 아린스타 소프트웨어</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문 바로가기</a>
+
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="아린스타 소프트웨어 홈으로 이동">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-grad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0d1324" stroke="url(#brand-grad)" stroke-width="1.5"/>
+          <path d="M16 5.5L18.45 13.55L26.5 16L18.45 18.45L16 26.5L13.55 18.45L5.5 16L13.55 13.55L16 5.5Z" fill="url(#brand-grad)"/>
+          <circle cx="16" cy="16" r="2.1" fill="#060913"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-ko">아린 음성파일 변환기</span>
+          <span class="brand-en">ARINSTAR SOFTWARE</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="#features" class="nav-link">주요 기능</a>
+        <a href="#pricing" class="nav-link">무료 · Pro</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="../privacy/arin-audio-converter.html" class="nav-link">개인정보처리방침</a>
+        <a href="../index.html" class="nav-link">아린스타 홈</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../privacy/arin-audio-converter.html" class="btn btn-primary btn-sm header-cta">개인정보처리방침</a>
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-menu-btn"
+          aria-label="모바일 메뉴 열기"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="모바일 메뉴">
+        <a href="#features" class="mobile-nav-link">주요 기능</a>
+        <a href="#pricing" class="mobile-nav-link">무료 · Pro</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+        <a href="../privacy/arin-audio-converter.html" class="mobile-nav-link">개인정보처리방침</a>
+        <a href="../index.html" class="mobile-nav-link">아린스타 홈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero-section">
+      <canvas id="starfield" class="starfield-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">아린스타 소프트웨어</a>
+            <span aria-hidden="true">/</span>
+            <span>아린 음성파일 변환기</span>
+          </nav>
+
+          <div class="eyebrow-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Android 8.0+ · On-Device Audio Converter</span>
+          </div>
+
+          <h1 class="hero-title">
+            긴 녹음을 기기 안에서<br>
+            <span class="text-gradient">원하는 형식과 길이로 깔끔하게</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            회의나 강의 녹음이 길어서 한 번에 올리기 어려울 때, 휴대폰 안에서 MP3·M4A·WAV로 변환하고
+            길이·용량·무음 기준으로 나눌 수 있습니다. 원본은 수정하지 않으며 외부 서버로 녹음을 전송하지 않습니다.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#features" class="btn btn-primary btn-lg">주요 기능 보기</a>
+            <a href="../privacy/arin-audio-converter.html" class="btn btn-secondary btn-lg">개인정보처리방침</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="app-hero-card">
+            <div class="app-hero-identity">
+              <img
+                src="../assets/arin-audio-converter-icon.png"
+                alt="아린 음성파일 변환기 아이콘"
+                class="app-hero-icon"
+                width="76"
+                height="76"
+              >
+              <div class="app-hero-meta">
+                <h2>아린 음성파일 변환기</h2>
+                <div class="app-hero-pkg mono">com.arinvoice.audioconverter</div>
+                <div class="suite-tags">
+                  <span class="suite-tag mono">MP3 · M4A · WAV</span>
+                  <span class="suite-tag mono">RNNoise</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-spec-list">
+              <div class="app-spec-row">
+                <span>지원 OS</span>
+                <strong>Android 8.0 (API 26) 이상</strong>
+              </div>
+              <div class="app-spec-row">
+                <span>처리 방식</span>
+                <strong>100% 기기 내 로컬 변환</strong>
+              </div>
+              <div class="app-spec-row">
+                <span>요금 정책</span>
+                <strong>수동 무료 · 자동 변환 7일 체험 후 Pro</strong>
+              </div>
+              <div class="app-spec-row">
+                <span>지원 언어</span>
+                <strong>7개 언어 (한·영·일·중·스·프·독)</strong>
+              </div>
+              <div class="app-spec-row">
+                <span>배포 상태</span>
+                <strong>Google Play 출시 예정</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow mono">FEATURES</div>
+          <h2 class="section-title">긴 음성 녹음 정리에 필요한 핵심 기능</h2>
+          <p class="section-desc">
+            회의록 도구나 공유 용량 제한에 맞춰 녹음 파일을 빠르고 안전하게 변환·분할할 수 있도록 설계했습니다.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">01 / ON-DEVICE ENCODING</div>
+              <h3 class="bento-title">MP3 · M4A · WAV 기기 내 변환</h3>
+              <p class="bento-desc">
+                LAME(MP3), AAC(M4A), WAV 출력을 지원하며 모든 인코딩이 휴대폰 내부에서 실행됩니다.
+                원본 파일은 건드리지 않고 사용자가 고른 저장 폴더에 결과 파일을 저장합니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">LAME · AAC · WAV</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">02 / SMART SPLITTING</div>
+              <h3 class="bento-title">길이 · 용량 · 무음 기준 분할</h3>
+              <p class="bento-desc">
+                5분·10분 단위 분할과 10·25·50 MB 최대 크기 제한을 지원합니다. 길이와 크기를 함께 설정하면 먼저 도달하는 기준에 맞춰 나누며,
+                무음 분할을 켜면 분할 시점 근처의 조용한 구간을 찾아 자릅니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">5/10 min · 10/25/50 MB · Quiet Cut</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">03 / NOISE REDUCTION</div>
+              <h3 class="bento-title">배경 노이즈 제거 (RNNoise)</h3>
+              <p class="bento-desc">
+                온디바이스 음성 노이즈 제거(RNNoise + SpeexDSP) 선택 옵션을 제공합니다.
+                수동 변환, 폴더 자동 변환 및 무음 분할 앞단에 공통 적용할 수 있습니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">On-Device RNNoise + SpeexDSP</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">04 / BATCH QUEUE</div>
+              <h3 class="bento-title">다중 선택 및 대기열 일괄 변환</h3>
+              <p class="bento-desc">
+                Android 기본 파일 선택기에서 여러 녹음을 한 번에 고르거나 다른 앱에서 공유해 바로 변환할 수 있습니다.
+                대기열에서 파일별 진행률·저장 결과를 확인하고 취소나 실패 작업 재시도가 가능합니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">Multi-Select &amp; Share Menu</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">05 / AUTO FOLDER</div>
+              <h3 class="bento-title">새 녹음 폴더 자동 변환</h3>
+              <p class="bento-desc">
+                녹음 폴더와 저장 폴더, 출력 형식과 분할 조건을 지정해 두면 새로 저장된 녹음을 주기적으로 확인해 자동 변환합니다.
+                중복 변환 방지와 재부팅 후 예약 복구도 함께 처리합니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">7-Day Unlimited Trial</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">06 / LANGUAGES &amp; PRIVACY</div>
+              <h3 class="bento-title">7개 언어 지원 및 투명한 고지</h3>
+              <p class="bento-desc">
+                한국어, 영어, 일본어, 중국어(간체), 스페인어, 프랑스어, 독일어를 지원합니다.
+                앱 설정에서 오픈소스 라이선스 원문(LAME LGPL, RNNoise·SpeexDSP BSD-3-Clause)을 직접 확인할 수 있습니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">7 Languages · Open-Source Notices</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow mono">PRICING</div>
+          <h2 class="section-title">무료 이용과 아린 Pro</h2>
+          <p class="section-desc">
+            핵심 수동·일괄 변환은 무료로 제공하며, 구독 부담 없이 1회 결제로 자동 변환과 광고 제거를 활성화할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="pricing-grid reveal">
+          <article class="pricing-card">
+            <div>
+              <div class="pricing-tier mono">FREE</div>
+              <h3 class="pricing-price">무료</h3>
+              <p class="pricing-desc">수동 파일 선택과 일괄 변환, 분할, 노이즈 제거를 무료로 바로 이용할 수 있습니다.</p>
+              <ul class="pricing-list">
+                <li>MP3 · M4A · WAV 수동 및 대기열 일괄 변환</li>
+                <li>5·10분 / 10·25·50 MB / 무음 분할 및 RNNoise 노이즈 제거</li>
+                <li>폴더 자동 변환 7일 무료 체험 (파일 수 제한 없음)</li>
+                <li>Google AdMob 광고 포함</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pricing-card pricing-card-featured">
+            <div>
+              <div class="pricing-tier mono">ARIN PRO · ONE-TIME</div>
+              <h3 class="pricing-price">1회 결제 Pro</h3>
+              <p class="pricing-desc">정기 구독 없이 Google Play에서 한 번 결제해 영구 권한과 구매 복원을 지원합니다.</p>
+              <ul class="pricing-list">
+                <li>7일 체험 종료 후에도 폴더 자동 변환 무제한 계속 이용</li>
+                <li>앱 내 모든 광고 제거</li>
+                <li>Google Play 계정 기반 구매 복원 지원</li>
+                <li>정기 구독 없음 · 별도 회원 가입 없음</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="notice-card reveal">
+          <h3>알아 두세요</h3>
+          <p>
+            통화 녹음은 휴대폰의 파일 선택기에서 접근하거나 녹음 앱에서 공유할 수 있는 파일만 변환할 수 있습니다.
+            입력 형식은 기기의 오디오 지원 범위에 따라 달라질 수 있으며, 자동 변환 확인 시점은 Android 절전 상태와 시스템 일정에 따라 조정될 수 있습니다.
+            자세한 데이터 처리 기준은 <a href="../privacy/arin-audio-converter.html">개인정보처리방침</a>에서 확인하실 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow mono">FAQ</div>
+          <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="ac-faq-1" id="ac-btn-1">
+              <span>녹음 파일이 외부 서버로 업로드되나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="ac-faq-1" class="faq-panel" role="region" aria-labelledby="ac-btn-1" hidden>
+              <p>
+                아니요. 오디오 변환, 분할, 배경 노이즈 제거 모두 사용자의 기기 내부에서만 실행됩니다.
+                녹음 내용이나 파일 이름은 운영자 서버나 광고 요청 정보로 전송되지 않습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="ac-faq-2" id="ac-btn-2">
+              <span>원본 녹음 파일이 삭제되거나 덮어써지나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="ac-faq-2" class="faq-panel" role="region" aria-labelledby="ac-btn-2" hidden>
+              <p>
+                아니요. 원본 파일은 수정하거나 삭제하지 않으며, 변환 결과는 사용자가 지정한 저장 폴더에 새 파일로 생성됩니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="ac-faq-3" id="ac-btn-3">
+              <span>지원 및 오류 문의는 어디로 보내나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="ac-faq-3" class="faq-panel" role="region" aria-labelledby="ac-btn-3" hidden>
+              <p>
+                공식 지원 이메일(<code>arinstarsoftware@gmail.com</code>)로 기기 모델, Android 버전과 증상을 보내주시면 확인 후 회신드립니다.
+                문의 시 녹음 원본을 첨부하실 필요는 없습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0d1324" stroke="#38bdf8" stroke-width="1.5"/>
+            <path d="M16 5.5L18.45 13.55L26.5 16L18.45 18.45L16 26.5L13.55 18.45L5.5 16L13.55 13.55L16 5.5Z" fill="#38bdf8"/>
+            <circle cx="16" cy="16" r="2.1" fill="#060913"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-ko">아린스타 소프트웨어</span>
+            <span class="brand-en">ARINSTAR SOFTWARE</span>
+          </span>
+        </a>
+        <p class="footer-tagline">Windows와 Android에서 기기 내 로컬 처리로 안전하게 동작하는 소프트웨어 스튜디오</p>
+      </div>
+
+      <div class="footer-links-group">
+        <nav class="footer-nav" aria-label="다른 제품 바로가기">
+          <a href="../index.html">아린스타 홈</a>
+          <a href="../explorer/index.html">파일 탐색기</a>
+          <a href="../video-compressor/index.html">동영상 압축기</a>
+          <a href="../dos-player/index.html">도스 플레이어</a>
+        </nav>
+        <div class="footer-legal">
+          <a href="../privacy/arin-audio-converter.html" class="legal-link">개인정보처리방침</a>
+          <a href="mailto:arinstarsoftware@gmail.com" class="legal-link mono">arinstarsoftware@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="copyright">© 2026 Arinstar Software. All rights reserved.</p>
+      <p class="draft-note mono">com.arinvoice.audioconverter</p>
+    </div>
+  </footer>
+</body>
+</html>

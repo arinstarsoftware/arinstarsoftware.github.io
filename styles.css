@@ -1728,6 +1728,180 @@ a.info-value:hover {
   margin: 36px 0;
 }
 
+/* Individual Android Product Pages */
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.breadcrumb a {
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-sky);
+}
+
+.app-hero-card {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 28, 0.96));
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+
+.app-hero-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 22px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.app-hero-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  flex-shrink: 0;
+}
+
+.app-hero-meta h2 {
+  margin: 0 0 4px;
+  font-size: 1.24rem;
+  font-weight: 700;
+}
+
+.app-hero-pkg {
+  font-size: 0.78rem;
+  color: var(--accent-sky);
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+
+.app-spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 22px;
+}
+
+.app-spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: rgba(6, 9, 19, 0.55);
+  font-size: 0.86rem;
+}
+
+.app-spec-row span:first-child {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.app-spec-row strong {
+  color: var(--text-primary);
+  text-align: right;
+  font-weight: 600;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pricing-grid-single {
+  grid-template-columns: minmax(0, 620px);
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.pricing-card-featured {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(180deg, rgba(16, 28, 54, 0.88), rgba(11, 17, 34, 0.92));
+  box-shadow: var(--shadow-glow);
+}
+
+.pricing-tier {
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-sky);
+}
+
+.pricing-price {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pricing-desc {
+  margin: 0 0 20px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
+.pricing-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.93rem;
+  color: var(--text-primary);
+}
+
+.notice-card {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.notice-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.notice-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
+.notice-card a {
+  color: var(--accent-sky);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .hero-container {
@@ -1780,8 +1954,18 @@ a.info-value:hover {
   }
 
   .products-grid,
-  .policy-grid {
+  .policy-grid,
+  .pricing-grid {
     grid-template-columns: 1fr;
+  }
+
+  .app-spec-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .app-spec-row strong {
+    text-align: left;
   }
 
   .policy-article {

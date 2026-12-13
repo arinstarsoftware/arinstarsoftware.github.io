@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="아린 동영상 압축기(Arin Video Compressor) — 기기 하드웨어 인코더로 원본 해상도와 FPS를 유지하며 동영상을 압축하고 결과를 검증하는 Android 앱">
+  <meta name="theme-color" content="#060913">
+  <title>아린 동영상 압축기 (Arin Video Compressor) | 아린스타 소프트웨어</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문 바로가기</a>
+
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="아린스타 소프트웨어 홈으로 이동">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-grad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0d1324" stroke="url(#brand-grad)" stroke-width="1.5"/>
+          <path d="M16 5.5L18.45 13.55L26.5 16L18.45 18.45L16 26.5L13.55 18.45L5.5 16L13.55 13.55L16 5.5Z" fill="url(#brand-grad)"/>
+          <circle cx="16" cy="16" r="2.1" fill="#060913"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-ko">아린 동영상 압축기</span>
+          <span class="brand-en">ARINSTAR SOFTWARE</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="#features" class="nav-link">주요 기능</a>
+        <a href="#pricing" class="nav-link">무료 · Pro</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="../privacy/arin-video-compressor.html" class="nav-link">개인정보처리방침</a>
+        <a href="../index.html" class="nav-link">아린스타 홈</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../privacy/arin-video-compressor.html" class="btn btn-primary btn-sm header-cta">개인정보처리방침</a>
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-menu-btn"
+          aria-label="모바일 메뉴 열기"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="모바일 메뉴">
+        <a href="#features" class="mobile-nav-link">주요 기능</a>
+        <a href="#pricing" class="mobile-nav-link">무료 · Pro</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+        <a href="../privacy/arin-video-compressor.html" class="mobile-nav-link">개인정보처리방침</a>
+        <a href="../index.html" class="mobile-nav-link">아린스타 홈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero-section">
+      <canvas id="starfield" class="starfield-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../index.html">아린스타 소프트웨어</a>
+            <span aria-hidden="true">/</span>
+            <span>아린 동영상 압축기</span>
+          </nav>
+
+          <div class="eyebrow-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Android 12+ · On-Device Hardware Video Compressor</span>
+          </div>
+
+          <h1 class="hero-title">
+            원본 해상도와 FPS를 지키며<br>
+            <span class="text-gradient">기기 안에서 동영상 용량 줄이기</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            휴대폰의 하드웨어 인코더로 동영상을 다시 압축해 저장 공간을 확보합니다.
+            기본 옵션은 해상도와 초당 프레임 수(FPS)를 원본 그대로 유지하며, 압축본의 검증을 통과한 결과만 안전하게 저장합니다.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#features" class="btn btn-primary btn-lg">주요 기능 보기</a>
+            <a href="../privacy/arin-video-compressor.html" class="btn btn-secondary btn-lg">개인정보처리방침</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="app-hero-card">
+            <div class="app-hero-identity">
+              <img
+                src="../assets/arin-video-compressor-icon.png"
+                alt="아린 동영상 압축기 아이콘"
+                class="app-hero-icon"
+                width="76"
+                height="76"
+              >
+              <div class="app-hero-meta">
+                <h2>아린 동영상 압축기</h2>
+                <div class="app-hero-pkg mono">com.arin.videocompressor</div>
+                <div class="suite-tags">
+                  <span class="suite-tag mono">HEVC · AV1</span>
+                  <span class="suite-tag mono">HDR10 · HLG</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-spec-list">
+              <div class="app-spec-row">
+                <span>지원 OS</span>
+                <strong>Android 12 (API 31) 이상</strong>
+              </div>
+              <div class="app-spec-row">
+                <span>처리 방식</span>
+                <strong>100% 기기 내 로컬 압축</strong>
+              </div>
+              <div class="app-spec-row">
+                <span>요금 정책</span>
+                <strong>무료(1회 3개·광고) · 1회 결제 Pro</strong>
+              </div>
+              <div class="app-spec-row">
+                <span>지원 언어</span>
+                <strong>7개 언어 (한·영·일·중·스·프·독)</strong>
+              </div>
+              <div class="app-spec-row">
+                <span>배포 상태</span>
+                <strong>Google Play 출시 예정</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow mono">FEATURES</div>
+          <h2 class="section-title">원본 보호와 검증에 집중한 동영상 압축</h2>
+          <p class="section-desc">
+            영상을 외부 서버로 올리지 않고 기기 안에서 압축하며, 저장 전 출력 무결성을 꼼꼼하게 확인합니다.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">01 / RESOLUTION &amp; FPS KEPT</div>
+              <h3 class="bento-title">원본 해상도·FPS·HDR 유지</h3>
+              <p class="bento-desc">
+                기본 대용량 옵션은 원본 해상도와 초당 프레임 수(FPS)를 그대로 유지합니다.
+                해상도를 낮추는 것은 공유용 옵션을 직접 고르거나 동의했을 때뿐이며, 기기가 지원하면 HLG·HDR10도 유지합니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">Hardware Encoder · HDR Preserved</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">02 / OUTPUT VERIFICATION</div>
+              <h3 class="bento-title">출력 자동 검증 및 원본 보호</h3>
+              <p class="bento-desc">
+                압축이 끝나면 해상도·FPS·프레임 수·길이·오디오를 원본과 비교 검증하고, 통과한 결과만 완료로 저장합니다.
+                원본 대체는 사용자가 직접 선택하거나 자동 대체를 켠 경우에만 Android 승인 창을 거쳐 진행합니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">Verified Before Saving</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">03 / PRESETS &amp; AV1</div>
+              <h3 class="bento-title">목적별 프리셋 &amp; AV1 최대 압축</h3>
+              <p class="bento-desc">
+                대용량(원본 해상도 유지), 공유용 중간·저용량, 메신저 용량 맞춤(WhatsApp·Signal 등) 옵션을 제공합니다.
+                Pro에서는 SVT-AV1 소프트웨어 최대 압축 프리셋도 선택할 수 있습니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">HEVC · Share · Messenger · AV1</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">04 / SMART ANALYSIS</div>
+              <h3 class="bento-title">스마트 분석 &amp; 구간 미리보기</h3>
+              <p class="bento-desc">
+                갤러리의 영상을 분석해 용량을 줄일 여지가 큰 영상과 알맞은 압축 방식을 추천하고 예상 용량을 보여 줍니다.
+                일부 구간을 미리 압축해 원본과 직접 비교해 볼 수 있습니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">Smart Scan &amp; Segment Preview</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">05 / AUTO COMPRESSION</div>
+              <h3 class="bento-title">새 영상 백그라운드 자동 압축</h3>
+              <p class="bento-desc">
+                새로 찍은 동영상을 감지해 백그라운드에서 자동으로 압축하고 알림을 보냅니다.
+                기기가 뜨거우면 식은 뒤에 다음 영상을 진행하며, 원본 자동 대체는 별도 옵션으로 제어할 수 있습니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">Thermal-Aware Background Queue</span></div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-badge mono">06 / HISTORY &amp; LANGUAGES</div>
+              <h3 class="bento-title">통합 기록 · 공유 메뉴 · 7개 언어</h3>
+              <p class="bento-desc">
+                수동·자동 압축 결과를 한곳에서 확인하고 원본 대체나 공유를 바로 실행할 수 있습니다.
+                다른 앱의 공유 메뉴에서 바로 압축을 시작할 수 있으며 7개 언어를 지원합니다.
+              </p>
+            </div>
+            <div class="bento-stat"><span class="mono">7 Languages · Share Menu</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow mono">PRICING</div>
+          <h2 class="section-title">무료 버전과 아린 Pro</h2>
+          <p class="section-desc">
+            기본 동영상 압축은 무료로 이용할 수 있으며, 정기 구독 없이 한 번 결제로 모든 Pro 기능을 열 수 있습니다.
+          </p>
+        </div>
+
+        <div class="pricing-grid reveal">
+          <article class="pricing-card">
+            <div>
+              <div class="pricing-tier mono">FREE</div>
+              <h3 class="pricing-price">무료</h3>
+              <p class="pricing-desc">원본 해상도와 FPS를 유지하는 기본 하드웨어 압축을 무료로 시작할 수 있습니다.</p>
+              <ul class="pricing-list">
+                <li>한 번에 동영상 최대 3개 동시 압축</li>
+                <li>대용량 · 공유용 · 메신저 맞춤 옵션 및 스마트 분석</li>
+                <li>압축 완료 후 Google AdMob 전면 광고 1회 표시</li>
+                <li>보상형 광고 선택 시 4개 이상 일괄·AV1 1회 체험 가능</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pricing-card pricing-card-featured">
+            <div>
+              <div class="pricing-tier mono">ARIN PRO · ONE-TIME</div>
+              <h3 class="pricing-price">1회 결제 Pro</h3>
+              <p class="pricing-desc">구독 부담 없이 Google Play에서 한 번 결제로 모든 기능과 광고 제거를 영구 이용합니다.</p>
+              <ul class="pricing-list">
+                <li>개수 제한 없는 일괄 압축</li>
+                <li>백그라운드 자동 압축 및 원본 자동 대체 옵션</li>
+                <li>AV1 최대 압축 프리셋 지원</li>
+                <li>광고 완전 제거 · Google Play 구매 복원 지원</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="notice-card reveal">
+          <h3>알아 두세요</h3>
+          <p>
+            압축 결과 크기는 영상의 내용과 원본 화질에 따라 달라집니다. 이미 많이 압축된 영상은 더 줄지 않을 수 있으며, 이 경우 결과를 저장하지 않습니다.
+            압축은 영상을 다시 부호화하는 과정이므로 화질이 조금 달라질 수 있으며, AV1 소프트웨어 최대 압축은 시간이 더 걸리고 기기가 따뜻해질 수 있고 일부 구형 기기에서는 재생되지 않을 수 있습니다.
+            자세한 권한 및 데이터 처리 기준은 <a href="../privacy/arin-video-compressor.html">개인정보처리방침</a>을 참고해 주세요.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow mono">FAQ</div>
+          <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="vc-faq-1" id="vc-btn-1">
+              <span>동영상이 서버로 업로드되나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="vc-faq-1" class="faq-panel" role="region" aria-labelledby="vc-btn-1" hidden>
+              <p>
+                아니요. 동영상 분석과 압축은 휴대폰 안에서만 처리되며 영상 파일, 파일 이름, 압축 기록은 외부로 전송하지 않습니다.
+                인터넷은 무료 버전의 Google AdMob 광고와 Google Play Pro 구매 확인에만 사용합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="vc-faq-2" id="vc-btn-2">
+              <span>원본 동영상은 안전하게 유지되나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="vc-faq-2" class="faq-panel" role="region" aria-labelledby="vc-btn-2" hidden>
+              <p>
+                네. 기본적으로 원본은 그대로 두고 압축본을 Movies 폴더 또는 앱 전용 폴더에 저장합니다.
+                원본 대체는 사용자가 직접 선택하거나 자동 대체를 켠 경우에만 압축본 검증과 Android 승인 창을 거쳐 진행됩니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="vc-faq-3" id="vc-btn-3">
+              <span>오류 제보나 문의는 어디로 보내나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="vc-faq-3" class="faq-panel" role="region" aria-labelledby="vc-btn-3" hidden>
+              <p>
+                공식 지원 이메일(<code>arinstarsoftware@gmail.com</code>)로 기기 모델, Android 버전과 문의 내용을 보내주시면 확인 후 회신드립니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0d1324" stroke="#38bdf8" stroke-width="1.5"/>
+            <path d="M16 5.5L18.45 13.55L26.5 16L18.45 18.45L16 26.5L13.55 18.45L5.5 16L13.55 13.55L16 5.5Z" fill="#38bdf8"/>
+            <circle cx="16" cy="16" r="2.1" fill="#060913"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-ko">아린스타 소프트웨어</span>
+            <span class="brand-en">ARINSTAR SOFTWARE</span>
+          </span>
+        </a>
+        <p class="footer-tagline">Windows와 Android에서 기기 내 로컬 처리로 안전하게 동작하는 소프트웨어 스튜디오</p>
+      </div>
+
+      <div class="footer-links-group">
+        <nav class="footer-nav" aria-label="다른 제품 바로가기">
+          <a href="../index.html">아린스타 홈</a>
+          <a href="../explorer/index.html">파일 탐색기</a>
+          <a href="../audio-converter/index.html">음성파일 변환기</a>
+          <a href="../dos-player/index.html">도스 플레이어</a>
+        </nav>
+        <div class="footer-legal">
+          <a href="../privacy/arin-video-compressor.html" class="legal-link">개인정보처리방침</a>
+          <a href="mailto:arinstarsoftware@gmail.com" class="legal-link mono">arinstarsoftware@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="copyright">© 2026 Arinstar Software. All rights reserved.</p>
+      <p class="draft-note mono">com.arin.videocompressor</p>
+    </div>
+  </footer>
+</body>
+</html>
