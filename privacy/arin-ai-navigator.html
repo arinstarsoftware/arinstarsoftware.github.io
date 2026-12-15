@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060913">
+  <title>Arin AI Navigator 개인정보처리방침 | Arinstar Software</title>
+  <style>
+    :root {
+      --bg: #060913;
+      --surface: #0d1324;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 32px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 16px;
+    }
+    h1, h2 { letter-spacing: -0.02em; }
+    h1 { margin-top: 0; font-size: 26px; }
+    h2 { margin-top: 28px; font-size: 18px; color: var(--accent); }
+    p, li { color: #cbd5e1; font-size: 15px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Arin AI Navigator 개인정보처리방침</h1>
+    <div class="meta">개발사: 아린스타 소프트웨어 (Arinstar Software) · 시행일: 2026-12-14 · 버전: v1.0.0</div>
+
+    <p>
+      <strong>Arin AI Navigator</strong>는 사용자의 개인정보와 대화 보안을 최우선으로 설계된 100% 로컬 Chrome 확장 프로그램입니다.
+    </p>
+
+    <h2>1. 수집 및 외부 전송하는 개인정보</h2>
+    <p>
+      본 확장 프로그램은 사용자의 대화 내용, 질문, 답변, 북마크, 메모, 설정, 인증 토큰, 쿠키, 사용 통계 등
+      <strong>어떠한 개인정보도 외부 서버로 수집하거나 전송하지 않습니다.</strong>
+    </p>
+
+    <h2>2. 로컬 저장소 사용</h2>
+    <ul>
+      <li>사용자가 직접 등록한 북마크, 폴더, 태그, 메모, 읽은 위치 및 확장 프로그램 설정은 오직 사용자의 브라우저 내부 로컬 저장소(<code>chrome.storage.local</code>)에만 저장됩니다.</li>
+      <li>사용자는 설정 화면에서 서비스별 북마크 또는 전체 데이터를 언제든 즉시 삭제할 수 있으며, JSON 백업 파일로 직접 보관할 수 있습니다.</li>
+    </ul>
+
+    <h2>3. 권한 사용 범위</h2>
+    <ul>
+      <li><code>storage</code>: 사용자 설정 및 북마크를 브라우저 로컬에 저장하기 위해 사용합니다.</li>
+      <li><code>sidePanel</code>: ChatGPT 등에서 Chrome 네이티브 사이드 패널을 열어 대화 화면을 가리지 않고 탐색 UI를 표시하기 위해 사용합니다.</li>
+      <li><code>https://chatgpt.com/*</code>, <code>https://gemini.google.com/*</code>, <code>https://claude.ai/*</code>: 지원 대상 3개 AI 서비스 페이지에서만 탐색 패널을 표시하고 로컬 DOM을 읽기 위해 사용하며, 그 외 웹사이트에는 접근하지 않습니다.</li>
+    </ul>
+
+    <h2>4. 제3자 제공 및 분석 SDK</h2>
+    <p>
+      본 확장 프로그램은 광고 SDK, 분석/추적 스크립트(Google Analytics 등), 원격 JavaScript 코드를 일절 포함하지 않으며, 어떠한 데이터도 제3자에게 제공하거나 판매하지 않습니다.
+    </p>
+
+    <h2>5. 독립 서드파티 고지</h2>
+    <p>
+      Arin AI Navigator는 Arinstar Software가 독립적으로 개발한 확장 프로그램이며, OpenAI(ChatGPT), Google(Gemini), Anthropic(Claude)과 공식적인 제휴 관계가 없습니다.
+    </p>
+
+    <hr>
+
+    <h1>Privacy Policy — Arin AI Navigator (English)</h1>
+    <p>
+      <strong>Arin AI Navigator</strong> by Arinstar Software operates 100% locally in your browser.
+      We do <strong>not</strong> collect, transmit, sell, or share any conversation content, bookmarks, notes, authentication cookies, or analytics data with any external server or third party.
+    </p>
+    <p>
+      All settings, bookmarks, folders, and reading positions remain strictly inside your browser's local storage (<code>chrome.storage.local</code>) and can be deleted at any time from the extension Settings page.
+    </p>
+    <p>
+      Official Website: <a href="https://arinstarsoftware.github.io/index.html">https://arinstarsoftware.github.io/index.html</a>
+    </p>
+  </main>
+</body>
+</html>
