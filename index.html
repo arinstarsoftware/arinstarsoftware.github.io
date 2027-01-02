@@ -157,19 +157,63 @@
                   src="assets/arin-ai-navigator-icon.png"
                   alt="Arin AI Navigator 아이콘"
                   class="suite-app-icon"
-                  width="46"
-                  height="46"
+                  width="40"
+                  height="40"
                 >
                 <div class="suite-app-body">
                   <div class="suite-app-header">
                     <span class="suite-app-title">Arin AI Navigator</span>
                     <span class="suite-badge suite-badge-emerald mono">Chrome Extension</span>
                   </div>
-                  <div class="suite-app-pkg mono">ChatGPT · Gemini · Claude</div>
+                  <div class="suite-app-pkg mono">ChatGPT · Gemini · Claude · Antigravity</div>
                   <div class="suite-tags">
                     <span class="suite-tag">질문 자동 목차</span>
                     <span class="suite-tag">통합 북마크</span>
                     <span class="suite-tag">100% 로컬 처리</span>
+                  </div>
+                </div>
+              </a>
+
+              <a href="pdf-converter/index.html" class="suite-card-item">
+                <img
+                  src="assets/arin-pdf-converter-icon.png"
+                  alt="Arin PDF 변환기 아이콘"
+                  class="suite-app-icon"
+                  width="40"
+                  height="40"
+                >
+                <div class="suite-app-body">
+                  <div class="suite-app-header">
+                    <span class="suite-app-title">Arin PDF 변환기</span>
+                    <span class="suite-badge suite-badge-emerald mono">Chrome Extension</span>
+                  </div>
+                  <div class="suite-app-pkg mono">HWP · Office · HEIC/TIFF → PDF (v0.3.0)</div>
+                  <div class="suite-tags">
+                    <span class="suite-tag">폴더 일괄 변환</span>
+                    <span class="suite-tag">시트 분할 · 병합</span>
+                    <span class="suite-tag">로컬 처리</span>
+                  </div>
+                </div>
+              </a>
+
+              <a href="frame/index.html" class="suite-card-item">
+                <img
+                  src="assets/arin-frame-icon.png"
+                  alt="아린 전자액자 아이콘"
+                  class="suite-app-icon"
+                  width="40"
+                  height="40"
+                >
+                <div class="suite-app-body">
+                  <div class="suite-app-header">
+                    <span class="suite-app-title">아린 전자액자</span>
+                    <span class="suite-badge suite-badge-indigo mono">Photo · Frame</span>
+                  </div>
+                  <div class="suite-app-pkg mono">com.arinstar.arin_frame</div>
+                  <div class="suite-tags">
+                    <span class="suite-tag">오프라인 액자</span>
+                    <span class="suite-tag">Wi-Fi QR 전송</span>
+                    <span class="suite-tag">인물 분류</span>
                   </div>
                 </div>
               </a>
@@ -263,8 +307,8 @@
       <div class="container">
         <div class="metrics-strip reveal">
           <div class="metric-item">
-            <span class="metric-value">5종 소프트웨어 제품</span>
-            <span class="metric-label">파일 탐색기 · AI Navigator · 음성 · 동영상 · 도스</span>
+            <span class="metric-value">7종 소프트웨어 제품</span>
+            <span class="metric-label">탐색기 · AI · PDF · 전자액자 · 음성 · 동영상 · 도스</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">Windows · Android · Chrome</span>
@@ -297,6 +341,7 @@
           <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">전체</button>
           <button type="button" class="filter-btn" data-filter="windows" aria-pressed="false">Windows · PC</button>
           <button type="button" class="filter-btn" data-filter="extension" aria-pressed="false">Chrome 확장</button>
+          <button type="button" class="filter-btn" data-filter="photo" aria-pressed="false">사진 · 액자</button>
           <button type="button" class="filter-btn" data-filter="audio" aria-pressed="false">음성 · 오디오</button>
           <button type="button" class="filter-btn" data-filter="video" aria-pressed="false">동영상 · 미디어</button>
           <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">게임</button>
@@ -499,11 +544,11 @@
                   Arin AI Navigator <span class="product-name-ko">아린 AI 내비게이터</span>
                 </h3>
                 <p class="product-summary">
-                  ChatGPT, Google Gemini, Claude의 긴 AI 대화를 100% 로컬에서 탐색·북마크·정리하는 통합 내비게이터입니다.
-                  증분 인덱싱과 가상 목록으로 초장문 대화에 대응하며 Markdown·TXT·JSON·HTML 내보내기와 전체 JSON 백업을 지원합니다.
+                  ChatGPT, Google Gemini, Claude, Antigravity의 긴 AI 대화를 100% 로컬에서 탐색·북마크·정리하는 통합 내비게이터입니다.
+                  증분 인덱싱과 가상 목록으로 초장문 대화에 대응하며 Markdown·TXT·JSON·HTML 내보내기와 JSON 백업을 지원합니다.
                 </p>
                 <ul class="product-highlights">
-                  <li>ChatGPT · Gemini · Claude 통합 탐색</li>
+                  <li>ChatGPT · Gemini · Claude · Antigravity</li>
                   <li>질문 자동 목차 · 통합 북마크</li>
                   <li>100% 로컬 처리 · 분석 SDK 없음</li>
                   <li>MD · TXT · JSON · HTML 내보내기</li>
@@ -514,6 +559,90 @@
             <div class="product-card-actions">
               <a href="ai-navigator/index.html" class="btn btn-primary btn-sm">제품 페이지</a>
               <a href="privacy/arin-ai-navigator.html" class="btn btn-secondary btn-sm">개인정보처리방침</a>
+            </div>
+          </article>
+
+          <!-- Product 6: Arin PDF 변환기 -->
+          <article class="product-card reveal" data-category="extension">
+            <div>
+              <div class="product-card-top">
+                <div class="product-icon product-icon-img">
+                  <img
+                    src="assets/arin-pdf-converter-icon.png"
+                    alt="Arin PDF 변환기 아이콘"
+                    width="56"
+                    height="56"
+                  >
+                </div>
+                <div class="product-pills">
+                  <span class="pill pill-version">Chrome 122+ (v0.3.0)</span>
+                  <span class="pill pill-os">100% 로컬 처리</span>
+                </div>
+              </div>
+
+              <div class="product-card-body">
+                <div class="product-category">Chrome 확장 · 문서 변환</div>
+                <h3 class="product-name">
+                  Arin PDF 변환기 <span class="product-name-ko">Arin PDF Converter</span>
+                </h3>
+                <p class="product-summary">
+                  한글(HWP·HWPX), 워드, 엑셀, 파워포인트, 사진(HEIC·다중쪽 TIFF 포함)을 오피스나 한글 설치 없이 폴더째 PDF로 일괄 변환합니다.
+                  원본 변경분 재변환, 엑셀 시트별 분할, 사진→PDF 묶기, PDF 합치기와 선택형 PC MS 오피스 연동을 지원합니다.
+                </p>
+                <ul class="product-highlights">
+                  <li>HWP·오피스 폴더째 일괄 변환</li>
+                  <li>엑셀 시트별 분할 · PDF 합치기</li>
+                  <li>사진 → PDF (HEIC · TIFF)</li>
+                  <li>선택형 Windows MS 오피스 연동</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="product-card-actions">
+              <a href="pdf-converter/index.html" class="btn btn-primary btn-sm">제품 페이지</a>
+              <a href="pdf-converter/index.html#formats" class="btn btn-secondary btn-sm">지원 형식 보기</a>
+            </div>
+          </article>
+
+          <!-- Product 7: 아린 전자액자 -->
+          <article class="product-card reveal" data-category="photo">
+            <div>
+              <div class="product-card-top">
+                <div class="product-icon product-icon-img">
+                  <img
+                    src="assets/arin-frame-icon.png"
+                    alt="아린 전자액자 앱 아이콘"
+                    width="56"
+                    height="56"
+                  >
+                </div>
+                <div class="product-pills">
+                  <span class="pill pill-version">Android 7.0+</span>
+                  <span class="pill pill-os">Google Play 출시 예정</span>
+                </div>
+              </div>
+
+              <div class="product-card-body">
+                <div class="product-category">사진 · 전자액자</div>
+                <h3 class="product-name">
+                  아린 전자액자 <span class="product-name-ko">Arin Frame</span>
+                </h3>
+                <p class="product-summary">
+                  구형 스마트폰과 태블릿을 계정 없이 바로 쓰는 오프라인 가족 전자액자입니다.
+                  같은 Wi-Fi QR 코드 사진 전송, OneDrive·Dropbox 클라우드 폴더 연결, 온디바이스 인물 분류와 기념일 추억 재생을 지원합니다.
+                </p>
+                <ul class="product-highlights">
+                  <li>계정 없는 오프라인 액자 재생</li>
+                  <li>같은 Wi-Fi QR · 6자리 가족 전송</li>
+                  <li>OneDrive · Dropbox 폴더 연결</li>
+                  <li>14일 무료 체험 · 1회 결제 PRO</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="product-card-actions">
+              <a href="frame/index.html" class="btn btn-primary btn-sm">제품 페이지</a>
+              <a href="privacy/arin-frame.html" class="btn btn-secondary btn-sm">개인정보처리방침</a>
             </div>
           </article>
         </div>
@@ -652,10 +781,24 @@
             </div>
             <h3 class="policy-card-title">Arin AI Navigator 개인정보처리방침</h3>
             <p class="policy-card-desc">
-              ChatGPT·Gemini·Claude 대화 내용 외부 전송 없음, 브라우저 <code>chrome.storage.local</code> 로컬 저장, <code>storage</code>·<code>sidePanel</code> 최소 권한 범위 및 독립 서드파티 고지에 관한 정책입니다.
+              ChatGPT·Gemini·Claude·Antigravity 대화 내용 외부 전송 없음, 브라우저 <code>chrome.storage.local</code> 로컬 저장, 최소 권한 범위 및 독립 서드파티 고지에 관한 정책입니다.
             </p>
             <div class="policy-card-footer">
               <a href="privacy/arin-ai-navigator.html" class="btn btn-primary btn-sm">전문 보기 (한국어 · EN)</a>
+            </div>
+          </article>
+
+          <article class="policy-card reveal">
+            <div class="policy-card-head">
+              <span class="pill pill-version mono">com.arinstar.arin_frame</span>
+              <span class="policy-date mono">시행일 2027-01-02</span>
+            </div>
+            <h3 class="policy-card-title">아린 전자액자 개인정보처리방침</h3>
+            <p class="policy-card-desc">
+              회원 가입 없는 기기 내 사진·동영상·기념일 저장, 선택형 얼굴 분석·날씨·클라우드 폴더 연동 및 로컬 Wi-Fi 전송 보안 안내에 관한 정책입니다.
+            </p>
+            <div class="policy-card-footer">
+              <a href="privacy/arin-frame.html" class="btn btn-primary btn-sm">전문 보기 (한국어 · EN)</a>
             </div>
           </article>
         </div>
@@ -669,7 +812,7 @@
           <div class="section-eyebrow mono">FAQ</div>
           <h2 class="section-title">자주 묻는 질문</h2>
           <p class="section-desc">
-            아린 파일 탐색기, Arin AI Navigator, 아린 음성파일 변환기, 아린 동영상 압축기, 아린 도스 플레이어의 동작 방식, 요금 정책, 지원 환경을 정리했습니다.
+            아린 파일 탐색기, Arin AI Navigator, Arin PDF 변환기, 아린 전자액자, 아린 음성파일 변환기, 아린 동영상 압축기, 아린 도스 플레이어의 동작 방식, 요금 정책, 지원 환경을 정리했습니다.
           </p>
         </div>
 
@@ -728,8 +871,8 @@
             <div id="faq-panel-3" class="faq-panel" role="region" aria-labelledby="faq-btn-3" hidden>
               <p>
                 <strong>Windows</strong>: 아린 파일 탐색기는 Windows 10 / 11(64비트)을 지원합니다.<br>
-                <strong>Chrome 확장</strong>: Arin AI Navigator는 Chrome(Manifest V3)에서 ChatGPT, Google Gemini, Claude를 지원합니다.<br>
-                <strong>Android</strong>: 아린 음성파일 변환기와 아린 도스 플레이어는 Android 8.0(API 26) 이상, 아린 동영상 압축기는 Android 12(API 31) 이상을 지원합니다.<br>
+                <strong>Chrome 확장</strong>: Arin AI Navigator는 ChatGPT·Google Gemini·Claude·Antigravity를 지원하며, Arin PDF 변환기는 Chrome 122 이상에서 동작합니다.<br>
+                <strong>Android</strong>: 아린 전자액자는 Android 7.0(API 24) 이상, 아린 음성파일 변환기와 아린 도스 플레이어는 Android 8.0(API 26) 이상, 아린 동영상 압축기는 Android 12(API 31) 이상을 지원합니다.<br>
                 <strong>지원 언어</strong>: 아린 파일 탐색기, 아린 음성파일 변환기, 아린 동영상 압축기는 한국어·영어·일본어·중국어(간체)·스페인어·프랑스어·독일어 7개 언어를 지원하며, 아린 도스 플레이어는 한국어를 지원합니다.
               </p>
             </div>
@@ -794,6 +937,8 @@
                   <span aria-hidden="true">·</span>
                   <a href="privacy/arin-ai-navigator.html" class="text-link">AI Navigator 개인정보처리방침</a>
                   <span aria-hidden="true">·</span>
+                  <a href="privacy/arin-frame.html" class="text-link">전자액자 개인정보처리방침</a>
+                  <span aria-hidden="true">·</span>
                   <a href="privacy/arin-audio-converter.html" class="text-link">음성파일 변환기 개인정보처리방침</a>
                   <span aria-hidden="true">·</span>
                   <a href="privacy/arin-video-compressor.html" class="text-link">동영상 압축기 개인정보처리방침</a>
@@ -840,6 +985,8 @@
               <select id="contact-type" name="type" class="form-input form-select">
                 <option value="아린 파일 탐색기 문의">아린 파일 탐색기 (Windows) 문의</option>
                 <option value="Arin AI Navigator 문의">Arin AI Navigator (Chrome 확장) 문의</option>
+                <option value="Arin PDF 변환기 문의">Arin PDF 변환기 (Chrome 확장) 문의</option>
+                <option value="아린 전자액자 문의">아린 전자액자 (Android) 문의</option>
                 <option value="아린 음성파일 변환기 문의">아린 음성파일 변환기 문의</option>
                 <option value="아린 동영상 압축기 문의">아린 동영상 압축기 문의</option>
                 <option value="아린 도스 플레이어 문의">아린 도스 플레이어 문의</option>
@@ -904,6 +1051,7 @@
           <a href="privacy/arin-dos-player.html" class="legal-link">도스 플레이어 개인정보처리방침</a>
           <a href="privacy/arin-file-explorer.html" class="legal-link">파일 탐색기 개인정보처리방침</a>
           <a href="privacy/arin-ai-navigator.html" class="legal-link">AI Navigator 개인정보처리방침</a>
+          <a href="privacy/arin-frame.html" class="legal-link">전자액자 개인정보처리방침</a>
           <a href="legal/terms.html" class="legal-link">이용약관 (EULA)</a>
           <a href="legal/refund.html" class="legal-link">환불 정책</a>
           <a href="mailto:arinstarsoftware@gmail.com" class="legal-link mono">arinstarsoftware@gmail.com</a>

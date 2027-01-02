@@ -487,17 +487,17 @@ code {
 .suite-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px 16px;
+  gap: 8px;
+  padding: 12px 14px;
 }
 
 .suite-card-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 13px;
+  gap: 11px;
+  padding: 9px 11px;
   border: 1px solid var(--border-subtle);
-  border-radius: 13px;
+  border-radius: 12px;
   background: rgba(15, 23, 42, 0.65);
   transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
 }
@@ -509,9 +509,9 @@ code {
 }
 
 .suite-app-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   object-fit: cover;
   border: 1px solid rgba(148, 163, 184, 0.22);
   flex-shrink: 0;
